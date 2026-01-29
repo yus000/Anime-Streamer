@@ -14,6 +14,7 @@ export default function Browse() {
   }, []);
 
   const [activeGenre, setActiveGenre] = useState<string | "all">("all");
+  const [activeType, setActiveType] = useState<"all" | "series" | "movie">("all");
 
   const items = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -27,9 +28,13 @@ export default function Browse() {
       const matchesGenre =
         activeGenre === "all" || a.genres.includes(activeGenre);
 
-      return matchesQuery && matchesGenre;
+      const isMovie = a.episodes <= 1;
+      const type: "movie" | "series" = isMovie ? "movie" : "series";
+      const matchesType = activeType === "all" || activeType === type;
+
+      return matchesQuery && matchesGenre && matchesType;
     });
-  }, [query, activeGenre]);
+  }, [query, activeGenre, activeType]);
 
   return (
     <div className="space-y-6">
@@ -55,34 +60,76 @@ export default function Browse() {
           </div>
         </div>
 
-        <div className="mt-4 flex flex-wrap gap-2">
-          <button
-            className={
-              "rounded-full border px-3 py-1.5 text-sm transition-colors focus-neon " +
-              (activeGenre === "all"
-                ? "border-primary/40 bg-card/70 text-foreground"
-                : "border-border/60 bg-card/30 text-muted-foreground hover:text-foreground")
-            }
-            onClick={() => setActiveGenre("all")}
-            data-testid="button-genre-all"
-          >
-            All
-          </button>
-          {genres.map((g) => (
+        <div className="mt-4 flex flex-col gap-3">
+          <div className="flex flex-wrap items-center gap-2" data-testid="group-type">
             <button
-              key={g}
               className={
                 "rounded-full border px-3 py-1.5 text-sm transition-colors focus-neon " +
-                (activeGenre === g
+                (activeType === "all"
                   ? "border-primary/40 bg-card/70 text-foreground"
                   : "border-border/60 bg-card/30 text-muted-foreground hover:text-foreground")
               }
-              onClick={() => setActiveGenre(g)}
-              data-testid={`button-genre-${g.toLowerCase().replace(/\s+/g, "-")}`}
+              onClick={() => setActiveType("all")}
+              data-testid="button-type-all"
             >
-              {g}
+              All
             </button>
-          ))}
+            <button
+              className={
+                "rounded-full border px-3 py-1.5 text-sm transition-colors focus-neon " +
+                (activeType === "series"
+                  ? "border-primary/40 bg-card/70 text-foreground"
+                  : "border-border/60 bg-card/30 text-muted-foreground hover:text-foreground")
+              }
+              onClick={() => setActiveType("series")}
+              data-testid="button-type-series"
+            >
+              Series
+            </button>
+            <button
+              className={
+                "rounded-full border px-3 py-1.5 text-sm transition-colors focus-neon " +
+                (activeType === "movie"
+                  ? "border-primary/40 bg-card/70 text-foreground"
+                  : "border-border/60 bg-card/30 text-muted-foreground hover:text-foreground")
+              }
+              onClick={() => setActiveType("movie")}
+              data-testid="button-type-movie"
+            >
+              Movie
+            </button>
+          </div>
+
+          <div className="flex flex-wrap gap-2" data-testid="group-genre">
+            <button
+              className={
+                "rounded-full border px-3 py-1.5 text-sm transition-colors focus-neon " +
+                (activeGenre === "all"
+                  ? "border-primary/40 bg-card/70 text-foreground"
+                  : "border-border/60 bg-card/30 text-muted-foreground hover:text-foreground")
+              }
+              onClick={() => setActiveGenre("all")}
+              data-testid="button-genre-all"
+            >
+              All
+            </button>
+
+            {genres.map((g) => (
+              <button
+                key={g}
+                className={
+                  "rounded-full border px-3 py-1.5 text-sm transition-colors focus-neon " +
+                  (activeGenre === g
+                    ? "border-primary/40 bg-card/70 text-foreground"
+                    : "border-border/60 bg-card/30 text-muted-foreground hover:text-foreground")
+                }
+                onClick={() => setActiveGenre(g)}
+                data-testid={`button-genre-${g.toLowerCase().replace(/\s+/g, "-")}`}
+              >
+                {g}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 

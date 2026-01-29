@@ -48,10 +48,8 @@ export default function Home() {
                   Start watching
                 </Button>
                 <Link href="/browse">
-                  <a data-testid="link-hero-browse">
-                    <Button variant="secondary" className="rounded-xl" data-testid="button-hero-browse">
-                      Browse library
-                    </Button>
+                  <a className="rounded-xl px-3 py-2 text-sm text-muted-foreground hover:bg-card/50 hover:text-foreground focus-neon" data-testid="link-hero-browse">
+                    Browse library
                   </a>
                 </Link>
                 <div className="ml-1 flex items-center gap-2 text-sm text-muted-foreground" data-testid="text-hero-rating">
@@ -68,15 +66,28 @@ export default function Home() {
               >
                 <div className="absolute inset-0 bg-gradient-to-br from-accent/20 via-primary/10 to-transparent" />
                 <div className="absolute inset-0 opacity-80" style={{ background: "radial-gradient(520px 240px at 30% 30%, rgba(255,255,255,.10), transparent 55%), radial-gradient(520px 240px at 70% 80%, rgba(0,0,0,.55), transparent 60%)" }} />
-                <div className="absolute bottom-4 left-4 right-4">
-                  <div className="surface rounded-2xl p-4" data-testid="card-hero-info">
-                    <div className="text-display text-base font-semibold" data-testid="text-hero-info-title">
-                      Continue watching
+                <div className="absolute bottom-4 left-4 right-4" data-testid="card-continue-watching">
+                  <div className="surface rounded-2xl p-4">
+                    <div className="flex items-start justify-between gap-3">
+                      <div>
+                        <div className="text-display text-base font-semibold" data-testid="text-continue-title">
+                          Continue watching
+                        </div>
+                        <div className="mt-1 text-sm text-muted-foreground" data-testid="text-continue-subtitle">
+                          Neon Shrine • Episode 7 • "Signal in the Shrine"
+                        </div>
+                      </div>
+                      <Button
+                        size="sm"
+                        className="h-9 rounded-xl"
+                        data-testid="button-continue-play"
+                      >
+                        <PlayCircle size={16} />
+                        Play
+                      </Button>
                     </div>
-                    <div className="mt-1 text-sm text-muted-foreground" data-testid="text-hero-info-subtitle">
-                      Episode 7 • "Signal in the Shrine"
-                    </div>
-                    <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-background/40" data-testid="progress-hero">
+
+                    <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-background/40" data-testid="progress-continue">
                       <div className="h-full w-[62%] rounded-full bg-primary" />
                     </div>
                   </div>

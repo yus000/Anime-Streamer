@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
 import { getMockUser, setMockUser, MockUser } from "@/lib/authMock";
 import { animeCatalog } from "@/lib/mockData";
@@ -237,78 +236,11 @@ export default function Account() {
                 <Settings size={16} />
                 Manage profiles
               </Button>
-              <Button
-                className="rounded-xl"
-                data-testid="button-continue-watching"
-                onClick={() => toast("Continuing: Neon Shrine • Ep 7 (mock)")}
-              >
-                <Play size={16} />
-                Continue watching
-              </Button>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="surface rounded-3xl p-6" data-testid="section-account-settings">
-        <div className="flex items-end justify-between gap-4">
-          <div>
-            <h2 className="text-display text-lg font-semibold" data-testid="text-settings-title">
-              Profile settings
-            </h2>
-            <p className="mt-1 text-sm text-muted-foreground" data-testid="text-settings-subtitle">
-              Netflix-inspired: quick edits and a clean, confident layout.
-            </p>
-          </div>
-          <Badge
-            variant="secondary"
-            className="rounded-full bg-background/40"
-            data-testid="badge-security"
-          >
-            Secure sign-in (mock)
-          </Badge>
-        </div>
-
-        <div className="mt-5 grid gap-4 md:grid-cols-2">
-          <label className="block" data-testid="field-display-name">
-            <div className="mb-1 text-sm text-muted-foreground">Display name</div>
-            <Input
-              defaultValue={user.name}
-              className="h-11 rounded-2xl bg-background/30"
-              data-testid="input-display-name"
-              onBlur={(e) => {
-                const next = { ...user, name: e.target.value };
-                setMockUser(next);
-                setUser(next);
-                toast("Saved");
-              }}
-            />
-          </label>
-
-          <div className="rounded-2xl border border-border/60 bg-card/30 p-4" data-testid="card-plan">
-            <div className="text-sm text-muted-foreground" data-testid="text-plan-label">
-              Plan
-            </div>
-            <div className="mt-1 flex items-center justify-between gap-3">
-              <div className="text-display text-base font-semibold" data-testid="text-plan-name">
-                Premium
-              </div>
-              <Button
-                size="sm"
-                variant="secondary"
-                className="h-9 rounded-xl"
-                data-testid="button-change-plan"
-                onClick={() => toast("Change plan (mock)")}
-              >
-                Change
-              </Button>
-            </div>
-            <div className="mt-2 text-xs text-muted-foreground" data-testid="text-plan-detail">
-              Ultra HD • 4 screens • Downloads
-            </div>
-          </div>
-        </div>
-      </section>
 
       <section className="space-y-3" data-testid="section-mylist">
         <div className="flex items-end justify-between gap-3">

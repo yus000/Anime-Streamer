@@ -56,20 +56,12 @@ export function AniFlixShell({ children }: { children: ReactNode }) {
           </nav>
 
           <div className="flex items-center gap-2">
-            <Link href="/auth/login">
-              <a data-testid="link-header-login">
-                <Button variant="secondary" className="rounded-xl" data-testid="button-header-login">
-                  Log in
-                </Button>
-              </a>
-            </Link>
-            <Link href="/auth/signup">
-              <a data-testid="link-header-signup">
-                <Button className="rounded-xl" data-testid="button-header-signup">
-                  Sign up
-                </Button>
-              </a>
-            </Link>
+            <Button asChild variant="secondary" className="rounded-xl" data-testid="button-header-login">
+              <Link href="/auth/login" data-testid="link-header-login">Log in</Link>
+            </Button>
+            <Button asChild className="rounded-xl" data-testid="button-header-signup">
+              <Link href="/auth/signup" data-testid="link-header-signup">Sign up</Link>
+            </Button>
           </div>
         </div>
 
