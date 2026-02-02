@@ -1,7 +1,9 @@
+import { Link } from "wouter";
 import { Anime } from "@/lib/mockData";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Play, Plus } from "lucide-react";
+
 
 function accentToGrad(accent: Anime["accent"]) {
   switch (accent) {
@@ -75,18 +77,16 @@ export function AnimeCard({ anime }: { anime: Anime }) {
         </div>
 
         <div className="mt-4 flex items-center gap-2">
-          <Button
-            className="flex-1 rounded-xl"
-            data-testid={`button-play-${anime.id}`}
-          >
-            <Play size={16} />
-            Play
-          </Button>
-          <Button
-            variant="secondary"
-            className="rounded-xl"
-            data-testid={`button-add-${anime.id}`}
-          >
+          <Link href={`/watch?id=${anime.id}`}>
+            <a
+              className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:opacity-95 focus-neon"
+              data-testid={`link-watch-${anime.id}`}
+            >
+              <Play size={16} />
+              Watch
+            </a>
+          </Link>
+          <Button variant="secondary" className="rounded-xl" data-testid={`button-add-${anime.id}`}>
             <Plus size={16} />
           </Button>
         </div>

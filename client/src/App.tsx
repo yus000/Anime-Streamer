@@ -6,6 +6,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
 import Home from "@/pages/Home";
 import Browse from "@/pages/Browse";
+import Watch from "@/pages/Watch";
 import Account from "@/pages/Account";
 import Login from "@/pages/Login";
 import Signup from "@/pages/Signup";
@@ -23,6 +24,12 @@ function Router() {
       <Route path="/browse">
         <AniFlixShell>
           <Browse />
+        </AniFlixShell>
+      </Route>
+
+      <Route path="/watch">
+        <AniFlixShell>
+          <Watch />
         </AniFlixShell>
       </Route>
 
