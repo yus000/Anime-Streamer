@@ -2,7 +2,7 @@ import { Link } from "wouter";
 import { Anime } from "@/lib/mockData";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Play, Plus } from "lucide-react";
+import { Play, Plus, BookOpen } from "lucide-react";
 
 
 function accentToGrad(accent: Anime["accent"]) {
@@ -42,7 +42,7 @@ export function AnimeCard({ anime }: { anime: Anime }) {
                 {anime.maturity}
               </Badge>
               <Badge variant="secondary" className="rounded-full bg-background/40" data-testid={`badge-episodes-${anime.id}`}>
-                {anime.episodes} eps
+                {anime.episodes} {anime.type === "anime" ? "eps" : "chaps"}
               </Badge>
               <Badge variant="secondary" className="rounded-full bg-background/40" data-testid={`badge-rating-${anime.id}`}>
                 {anime.rating.toFixed(1)}
@@ -82,8 +82,8 @@ export function AnimeCard({ anime }: { anime: Anime }) {
               className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:opacity-95 focus-neon"
               data-testid={`link-watch-${anime.id}`}
             >
-              <Play size={16} />
-              Watch
+              {anime.type === "anime" ? <Play size={16} /> : <BookOpen size={16} />}
+              {anime.type === "anime" ? "Watch" : "Read"}
             </a>
           </Link>
           <Button variant="secondary" className="rounded-xl" data-testid={`button-add-${anime.id}`}>
