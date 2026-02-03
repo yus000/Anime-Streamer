@@ -4,14 +4,20 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { AnimeCard } from "@/components/AnimeCard";
 import { animeCatalog, genreRows } from "@/lib/mockData";
-import { PlayCircle, Sparkles, Star } from "lucide-react";
+import { useMode } from "@/lib/modeContext";
+import { PlayCircle, Sparkles, Star, BookOpen } from "lucide-react";
 
 export default function Home() {
-  const hero = animeCatalog[1];
+  const { mode } = useMode();
+
+  // Filter content based on mode
+  const filteredCatalog = animeCatalog.filter((a) => a.type === mode);
+  const hero = filteredCatalog[0] || animeCatalog[0];
 
   return (
     <div className="space-y-8">
       <motion.section
+        key={mode} // Re-animate on mode switch
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, ease: "easeOut" }}
@@ -19,7 +25,7 @@ export default function Home() {
         data-testid="section-hero"
       >
         <div className="relative p-6 md:p-10">
-          <div className="absolute inset-0 opacity-70" style={{ background: "radial-gradient(700px 320px at 15% 20%, hsl(195 95% 55% / .28), transparent 60%), radial-gradient(820px 360px at 85% 10%, hsl(284 92% 62% / .22), transparent 55%), radial-gradient(700px 340px at 70% 90%, hsl(40 94% 58% / .12), transparent 60%)" }} />
+          <div className="absolute inset-0 opacity-70" style={{ background: mode === "anime" ? "radial-gradient(700px 320px at 15% 20%, hsl(195 95% 55% / .28), transparent 60%), radial-gradient(820px 360px at 85% 10%, hsl(284 92% 62% / .22), transparent 55%), radial-gradient(700px 340px at 70% 90%, hsl(40 94% 58% / .12), transparent 60%)" : "radial-gradient(700px 320px at 15% 20%, hsl(40 95% 55% / .28), transparent 60%), radial-gradient(820px 360px at 85% 10%, hsl(10 92% 62% / .22), transparent 55%)" }} />
           <div className="relative grid gap-6 md:grid-cols-[1.25fr_0.9fr] md:items-center">
             <div>
               <div className="flex flex-wrap items-center gap-2">
@@ -28,10 +34,10 @@ export default function Home() {
                   Exclusive Drop
                 </Badge>
                 <Badge variant="secondary" className="rounded-full bg-background/40" data-testid="badge-hero-quality">
-                  Ultra HD
+                  {mode === "anime" ? "Ultra HD" : "High Res"}
                 </Badge>
                 <Badge variant="secondary" className="rounded-full bg-background/40" data-testid="badge-hero-subdub">
-                  Sub & Dub
+                  {mode === "anime" ? "Sub & Dub" : "Official Trans"}
                 </Badge>
               </div>
 
@@ -43,9 +49,11 @@ export default function Home() {
               </p>
 
               <div className="mt-5 flex flex-wrap items-center gap-3">
-                <Button className="rounded-xl" data-testid="button-hero-play">
-                  <PlayCircle size={18} />
-                  Start watching
+                <Button asChild className="rounded-xl" data-testid="button-hero-play">
+                   <Link href={`/watch?id=${hero.id}`}>
+                    {mode === "anime" ? <PlayCircle size={18} /> : <BookOpen size={18} />}
+                    {mode === "anime" ? "Start watching" : "Start reading"}
+                   </Link>
                 </Button>
                 <Link href="/browse">
                   <a className="rounded-xl px-3 py-2 text-sm text-muted-foreground hover:bg-card/50 hover:text-foreground focus-neon" data-testid="link-hero-browse">
@@ -54,7 +62,7 @@ export default function Home() {
                 </Link>
                 <div className="ml-1 flex items-center gap-2 text-sm text-muted-foreground" data-testid="text-hero-rating">
                   <Star size={16} className="text-amber-300" />
-                  {hero.rating.toFixed(1)} • {hero.year} • {hero.episodes} eps
+                  {hero.rating.toFixed(1)} • {hero.year} • {hero.episodes} {mode === "anime" ? "eps" : "chaps"}
                 </div>
               </div>
             </div>
@@ -71,10 +79,10 @@ export default function Home() {
                     <div className="flex items-start justify-between gap-3">
                       <div>
                         <div className="text-display text-base font-semibold" data-testid="text-continue-title">
-                          Continue watching
+                          Continue {mode === "anime" ? "watching" : "reading"}
                         </div>
                         <div className="mt-1 text-sm text-muted-foreground" data-testid="text-continue-subtitle">
-                          Neon Shrine • Episode 7 • "Signal in the Shrine"
+                          {mode === "anime" ? 'Neon Shrine • Episode 7' : 'Ink Drifter • Chapter 4'}
                         </div>
                       </div>
                       <Button
@@ -82,8 +90,8 @@ export default function Home() {
                         className="h-9 rounded-xl"
                         data-testid="button-continue-play"
                       >
-                        <PlayCircle size={16} />
-                        Play
+                        {mode === "anime" ? <PlayCircle size={16} /> : <BookOpen size={16} />}
+                        {mode === "anime" ? "Play" : "Read"}
                       </Button>
                     </div>
 
@@ -99,7 +107,9 @@ export default function Home() {
       </motion.section>
 
       {genreRows.map((row) => {
-        const items = animeCatalog.filter(row.filter);
+        const items = filteredCatalog.filter(row.filter);
+        if (items.length === 0) return null;
+        
         return (
           <section key={row.id} className="space-y-3" data-testid={`section-row-${row.id}`}>
             <div className="flex items-end justify-between gap-3">

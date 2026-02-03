@@ -7,7 +7,8 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Separator } from "@/components/ui/separator";
-import { ChevronLeft, MessageSquare, PlayCircle, Star } from "lucide-react";
+import { useMode } from "@/lib/modeContext";
+import { ChevronLeft, MessageSquare, PlayCircle, Star, BookOpen, Send, User } from "lucide-react";
 
 type WatchComment = {
   id: string;
@@ -18,35 +19,21 @@ type WatchComment = {
   likes: number;
 };
 
-function makeEpisodes(count: number) {
+type ChatMessage = {
+  id: string;
+  user: string;
+  text: string;
+  color: string;
+};
+
+function makeEpisodes(count: number, type: "anime" | "manga") {
   return Array.from({ length: Math.max(1, count) }).map((_, idx) => {
     const n = idx + 1;
     return {
       id: String(n),
       number: n,
-      title:
-        n === 1
-          ? "First Light"
-          : n === 2
-            ? "A Quiet Glitch"
-            : n === 3
-              ? "Night Market Protocol"
-              : n === 4
-                ? "Signals in the Rain"
-                : n === 5
-                  ? "Ghost Firmware"
-                  : n === 6
-                    ? "The Shrine Opens"
-                    : n === 7
-                      ? "Signal in the Shrine"
-                      : n === 8
-                        ? "Neon Pilgrims"
-                        : n === 9
-                          ? "The Static Choir"
-                          : n === 10
-                            ? "Afterimage"
-                            : `Episode ${n}`,
-      duration: n % 3 === 0 ? "26m" : n % 2 === 0 ? "24m" : "25m",
+      title: type === "anime" ? `Episode ${n}` : `Chapter ${n}`,
+      duration: type === "anime" ? (n % 3 === 0 ? "26m" : "24m") : (n % 2 === 0 ? "18 pages" : "22 pages"),
       watched: n <= 6,
     };
   });
@@ -67,39 +54,57 @@ function accentGrad(accent: "cyan" | "violet" | "amber") {
 
 export default function Watch() {
   const [location, navigate] = useLocation();
+  const { mode } = useMode();
   const params = useMemo(() => new URLSearchParams(location.split("?")[1] ?? ""), [location]);
-  const animeId = params.get("id") ?? "neon-shrine";
+  const animeId = params.get("id") ?? (mode === "anime" ? "neon-shrine" : "ink-drifter");
 
   const anime = useMemo(() => animeCatalog.find((a) => a.id === animeId) ?? animeCatalog[0], [animeId]);
 
-  const episodes = useMemo(() => makeEpisodes(anime.episodes), [anime.episodes]);
+  const episodes = useMemo(() => makeEpisodes(anime.episodes, anime.type), [anime.episodes, anime.type]);
   const [selectedEpisode, setSelectedEpisode] = useState(() => Math.min(7, Math.max(1, anime.episodes)));
   const selected = episodes.find((e) => e.number === selectedEpisode) ?? episodes[0];
 
-  const [comments, setComments] = useState<WatchComment[]>([{
-    id: "c1",
-    name: "Mina",
-    handle: "@mina",
-    minutesAgo: 18,
-    text: "That transition into the shrine scene was insane. The sound design is doing SO much work.",
-    likes: 42,
-  }, {
-    id: "c2",
-    name: "Kaito",
-    handle: "@kaito",
-    minutesAgo: 54,
-    text: "Episode 7 finally connects the mystery threads. I’m obsessed.",
-    likes: 17,
-  }, {
-    id: "c3",
-    name: "Rin",
-    handle: "@rin",
-    minutesAgo: 123,
-    text: "Subtle detail: the neon glyphs match the courier map from ep 2.",
-    likes: 9,
-  }]);
+  const [comments, setComments] = useState<WatchComment[]>([
+    {
+      id: "c1",
+      name: "Mina",
+      handle: "@mina",
+      minutesAgo: 18,
+      text: "That transition into the shrine scene was insane. The sound design is doing SO much work.",
+      likes: 42,
+    },
+    {
+      id: "c2",
+      name: "Kaito",
+      handle: "@kaito",
+      minutesAgo: 54,
+      text: "Episode 7 finally connects the mystery threads. I’m obsessed.",
+      likes: 17,
+    },
+  ]);
+
+  const [chatMessages, setChatMessages] = useState<ChatMessage[]>([
+    { id: "1", user: "NeonFan", text: "OMG THE OPENING!!!", color: "text-primary" },
+    { id: "2", user: "GamerGirl", text: "First time watcher here", color: "text-amber-400" },
+    { id: "3", user: "ShadowX", text: "Wait for the drop...", color: "text-cyan-400" },
+    { id: "4", user: "Kira", text: "This animation budget is insane", color: "text-violet-400" },
+  ]);
 
   const [commentText, setCommentText] = useState("");
+  const [chatInput, setChatInput] = useState("");
+
+  const handleChatSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!chatInput.trim()) return;
+    const newMessage = {
+      id: Date.now().toString(),
+      user: "You",
+      text: chatInput,
+      color: "text-foreground",
+    };
+    setChatMessages((prev) => [...prev, newMessage]);
+    setChatInput("");
+  };
 
   return (
     <div className="space-y-6" data-testid="page-watch">
@@ -121,7 +126,7 @@ export default function Watch() {
             </a>
           </Link>
           <span className="text-sm text-muted-foreground" aria-hidden>
-            / 
+            /
           </span>
           <span className="text-sm" data-testid="text-breadcrumb-title">
             {anime.title}
@@ -136,153 +141,153 @@ export default function Watch() {
             {anime.year}
           </Badge>
           <Badge variant="secondary" className="rounded-full bg-card/40" data-testid="badge-watch-episodes">
-            {anime.episodes} eps
+            {anime.episodes} {anime.type === "anime" ? "eps" : "chaps"}
           </Badge>
         </div>
       </div>
 
-      <section className="surface neon-ring overflow-hidden rounded-3xl" data-testid="section-watch-hero">
-        <div className="relative p-6 md:p-8">
-          <div
-            className={"absolute inset-0 opacity-70 bg-gradient-to-br " + accentGrad(anime.accent)}
-            aria-hidden
-          />
-          <div
-            className="absolute inset-0 opacity-70"
-            style={{
-              background:
-                "radial-gradient(760px 320px at 18% 20%, rgba(255,255,255,.10), transparent 55%), radial-gradient(820px 380px at 88% 78%, rgba(0,0,0,.45), transparent 60%)",
-            }}
-            aria-hidden
-          />
-
-          <div className="relative grid gap-6 lg:grid-cols-[1.25fr_0.9fr] lg:items-start">
-            <div>
-              <h1 className="text-display text-2xl font-semibold md:text-4xl" data-testid="text-watch-title">
-                {anime.title}
-              </h1>
-              <p className="mt-2 max-w-2xl text-sm text-muted-foreground md:text-base" data-testid="text-watch-tagline">
-                {anime.tagline}
-              </p>
-
-              <div className="mt-4 flex flex-wrap items-center gap-2" data-testid="group-watch-genres">
-                {anime.genres.map((g) => (
-                  <span
-                    key={g}
-                    className="rounded-full border border-border/60 bg-background/30 px-3 py-1 text-xs text-muted-foreground"
-                    data-testid={`chip-genre-${g.toLowerCase().replace(/\s+/g, "-")}`}
-                  >
-                    {g}
-                  </span>
-                ))}
+      <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
+        <div className="space-y-6">
+          <section className="surface neon-ring overflow-hidden rounded-3xl" data-testid="section-watch-player">
+             {anime.type === "anime" ? (
+              <div className="relative aspect-video w-full bg-black">
+                {/* Mock Video Player */}
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <div className="text-center">
+                     <PlayCircle size={64} className="mx-auto text-white/50" />
+                     <p className="mt-4 text-white/50">Video Player Mockup</p>
+                  </div>
+                </div>
+                 <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-4">
+                    <h2 className="text-lg font-semibold text-white">{selected.title}</h2>
+                 </div>
               </div>
+             ) : (
+               <div className="relative min-h-[600px] w-full bg-card/20 p-4">
+                 {/* Mock Manga Reader */}
+                 <div className="mx-auto max-w-2xl space-y-4">
+                   <div className="aspect-[2/3] w-full rounded bg-white/5" />
+                   <div className="aspect-[2/3] w-full rounded bg-white/5" />
+                   <div className="text-center text-muted-foreground">End of Chapter Preview</div>
+                 </div>
+               </div>
+             )}
+          </section>
 
-              <div className="mt-5 grid gap-3 sm:grid-cols-2" data-testid="grid-watch-stats">
-                <div className="surface rounded-2xl p-4" data-testid="card-watch-rating">
-                  <div className="text-xs text-muted-foreground" data-testid="text-rating-label">
-                    Community rating
-                  </div>
-                  <div className="mt-1 flex items-center gap-2" data-testid="row-rating">
-                    <Star size={16} className="text-amber-300" />
-                    <div className="text-display text-xl font-semibold" data-testid="text-rating-value">
-                      {anime.rating.toFixed(1)}
-                    </div>
-                    <div className="text-sm text-muted-foreground" data-testid="text-rating-scale">
-                      / 10
-                    </div>
-                  </div>
-                  <div className="mt-2 text-xs text-muted-foreground" data-testid="text-rating-hint">
-                    Based on fan reviews (mock)
-                  </div>
-                </div>
+          <div className="surface rounded-3xl p-6" data-testid="card-episode-details">
+             <h1 className="text-2xl font-semibold">{anime.title}</h1>
+             <p className="mt-2 text-muted-foreground">{anime.tagline}</p>
+             <div className="mt-4 flex flex-wrap gap-2">
+               {anime.genres.map(g => (
+                 <Badge key={g} variant="outline" className="border-border/60 bg-background/20">{g}</Badge>
+               ))}
+             </div>
+          </div>
 
-                <div className="surface rounded-2xl p-4" data-testid="card-watch-description">
-                  <div className="text-xs text-muted-foreground" data-testid="text-description-label">
-                    Description
-                  </div>
-                  <p className="mt-2 text-sm text-muted-foreground" data-testid="text-description-body">
-                    {anime.episodes <= 1
-                      ? "A cinematic one‑shot that hits like a storm — sharp, stylish, and impossible to look away."
-                      : "A slow-burn mystery with neon edges — each episode peels back the city’s myths, one signal at a time."}
-                  </p>
+          <section className="surface rounded-3xl p-5" data-testid="section-comments">
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <div className="flex items-center gap-2">
+                  <MessageSquare size={18} className="text-muted-foreground" />
+                  <h2 className="text-display text-lg font-semibold" data-testid="text-comments-title">
+                    Comments
+                  </h2>
                 </div>
+              </div>
+              <Badge variant="secondary" className="rounded-full bg-card/40" data-testid="badge-comments-count">
+                {comments.length}
+              </Badge>
+            </div>
+
+            <div className="mt-4 grid gap-3" data-testid="form-comment">
+              <Textarea
+                placeholder="Add a comment…"
+                value={commentText}
+                onChange={(e) => setCommentText(e.target.value)}
+                className="min-h-[96px] rounded-2xl bg-background/30"
+                data-testid="input-comment"
+              />
+              <div className="flex justify-end">
+                <Button
+                  className="rounded-xl"
+                  onClick={() => {
+                    const text = commentText.trim();
+                    if (!text) return;
+                    setComments((c) => [
+                      {
+                        id: `c-${Date.now()}`,
+                        name: "You",
+                        handle: "@you",
+                        minutesAgo: 0,
+                        text,
+                        likes: 0,
+                      },
+                      ...c,
+                    ]);
+                    setCommentText("");
+                  }}
+                  data-testid="button-comment-submit"
+                >
+                  Post
+                </Button>
               </div>
             </div>
 
-            <div className="space-y-3">
-              <div
-                className="relative aspect-video overflow-hidden rounded-3xl border border-border/60 bg-background/30"
-                data-testid="player-preview"
-              >
-                <div
-                  className="absolute inset-0"
-                  style={{
-                    background:
-                      "radial-gradient(650px 260px at 25% 20%, rgba(255,255,255,.10), transparent 55%), radial-gradient(820px 320px at 80% 80%, rgba(0,0,0,.55), transparent 60%)",
-                  }}
-                  aria-hidden
-                />
-                <div className="absolute inset-0 bg-gradient-to-br from-background/10 via-background/40 to-background/80" aria-hidden />
+            <Separator className="my-5" />
 
-                <div className="relative flex h-full flex-col justify-between p-4">
-                  <div className="flex items-center justify-between gap-2">
-                    <Badge className="rounded-full" data-testid="badge-now-playing">
-                      Now playing
-                    </Badge>
-                    <Badge variant="secondary" className="rounded-full bg-background/40" data-testid="badge-episode-selected">
-                      Ep {selected.number} • {selected.duration}
-                    </Badge>
-                  </div>
-
-                  <div>
-                    <div className="text-display text-base font-semibold" data-testid="text-episode-title">
-                      {selected.title}
-                    </div>
-                    <div className="mt-3 flex flex-wrap items-center gap-2">
-                      <Button className="rounded-xl" data-testid="button-play">
-                        <PlayCircle size={18} />
-                        Play
-                      </Button>
-                      <Button variant="secondary" className="rounded-xl" data-testid="button-trailer">
-                        Trailer
-                      </Button>
-                    </div>
-                  </div>
+            <div className="space-y-3" data-testid="list-comments">
+              {comments.map((c) => (
+                <div key={c.id} className="rounded-2xl border border-border/60 bg-card/30 p-4" data-testid={`card-comment-${c.id}`}>
+                   <div className="flex items-center gap-2">
+                      <div className="font-semibold">{c.name}</div>
+                      <div className="text-xs text-muted-foreground">{c.handle}</div>
+                   </div>
+                   <p className="mt-2 text-sm text-muted-foreground">{c.text}</p>
                 </div>
-              </div>
+              ))}
+            </div>
+          </section>
+        </div>
 
-              <div className="surface rounded-3xl p-4" data-testid="card-episode-list">
-                <div className="flex items-center justify-between gap-3">
-                  <div>
-                    <div className="text-display text-base font-semibold" data-testid="text-episodes-title">
-                      Episodes
-                    </div>
-                    <div className="mt-0.5 text-xs text-muted-foreground" data-testid="text-episodes-subtitle">
-                      Select an episode to watch
-                    </div>
-                  </div>
+        {/* Sidebar: Episode List & Chat */}
+        <div className="space-y-6">
+           {anime.type === "anime" && (
+             <div className="surface rounded-3xl p-4 flex h-[400px] flex-col" data-testid="card-live-chat">
+               <div className="flex items-center gap-2 border-b border-border/60 pb-3">
+                 <div className="relative h-2 w-2 rounded-full bg-green-500 animate-pulse" />
+                 <span className="font-semibold">Live Chat</span>
+                 <span className="ml-auto text-xs text-muted-foreground">1.5k online</span>
+               </div>
+               
+               <ScrollArea className="flex-1 py-4">
+                 <div className="space-y-3 pr-3">
+                   {chatMessages.map(msg => (
+                     <div key={msg.id} className="text-sm">
+                       <span className={`font-bold ${msg.color}`}>{msg.user}: </span>
+                       <span className="text-muted-foreground">{msg.text}</span>
+                     </div>
+                   ))}
+                 </div>
+               </ScrollArea>
 
-                  <div className="w-[160px]">
-                    <Input
-                      placeholder="Jump to…"
-                      className="h-9 rounded-2xl bg-background/30"
-                      inputMode="numeric"
-                      value={String(selectedEpisode)}
-                      onChange={(e) => {
-                        const raw = e.target.value.replace(/[^0-9]/g, "");
-                        const n = raw ? Number(raw) : 1;
-                        const clamped = Math.min(anime.episodes, Math.max(1, n));
-                        setSelectedEpisode(clamped);
-                      }}
-                      data-testid="input-episode-jump"
-                    />
-                  </div>
-                </div>
+               <form onSubmit={handleChatSubmit} className="mt-2 flex gap-2">
+                 <Input 
+                   value={chatInput}
+                   onChange={e => setChatInput(e.target.value)}
+                   placeholder="Say something..."
+                   className="h-9 bg-background/40"
+                 />
+                 <Button size="icon" className="h-9 w-9 shrink-0">
+                   <Send size={14} />
+                 </Button>
+               </form>
+             </div>
+           )}
 
-                <Separator className="my-4" />
-
-                <ScrollArea className="h-[320px] pr-3" data-testid="scroll-episodes">
-                  <div className="space-y-2" data-testid="list-episodes">
+           <div className="surface rounded-3xl p-4" data-testid="card-episode-list">
+              <div className="mb-4 font-semibold">{anime.type === "anime" ? "Episodes" : "Chapters"}</div>
+              <ScrollArea className="h-[300px] pr-3">
+                  <div className="space-y-2">
                     {episodes.map((ep) => {
                       const active = ep.number === selectedEpisode;
                       return (
@@ -295,139 +300,19 @@ export default function Watch() {
                               : "border-border/60 bg-card/30 hover:bg-card/50")
                           }
                           onClick={() => setSelectedEpisode(ep.number)}
-                          data-testid={`button-episode-${ep.number}`}
                         >
-                          <div className="flex items-start justify-between gap-3">
-                            <div className="min-w-0">
-                              <div className="flex items-center gap-2">
-                                <span className="text-sm text-muted-foreground" data-testid={`text-episode-number-${ep.number}`}>
-                                  Ep {ep.number}
-                                </span>
-                                {ep.watched ? (
-                                  <span
-                                    className="rounded-full border border-border/60 bg-background/30 px-2 py-0.5 text-[11px] text-muted-foreground"
-                                    data-testid={`badge-watched-${ep.number}`}
-                                  >
-                                    Watched
-                                  </span>
-                                ) : null}
-                              </div>
-                              <div className="mt-1 truncate text-sm font-medium" data-testid={`text-episode-name-${ep.number}`}>
-                                {ep.title}
-                              </div>
-                            </div>
-                            <div className="text-xs text-muted-foreground" data-testid={`text-episode-duration-${ep.number}`}>
-                              {ep.duration}
-                            </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-sm font-medium">{ep.title}</span>
+                            <span className="text-xs text-muted-foreground">{ep.duration}</span>
                           </div>
                         </button>
                       );
                     })}
                   </div>
-                </ScrollArea>
-              </div>
-            </div>
-          </div>
+              </ScrollArea>
+           </div>
         </div>
-      </section>
-
-      <section className="surface rounded-3xl p-5" data-testid="section-comments">
-        <div className="flex items-start justify-between gap-3">
-          <div>
-            <div className="flex items-center gap-2">
-              <MessageSquare size={18} className="text-muted-foreground" />
-              <h2 className="text-display text-lg font-semibold" data-testid="text-comments-title">
-                Comments
-              </h2>
-            </div>
-            <p className="mt-1 text-sm text-muted-foreground" data-testid="text-comments-subtitle">
-              Talk about the episode (mock comments)
-            </p>
-          </div>
-          <Badge variant="secondary" className="rounded-full bg-card/40" data-testid="badge-comments-count">
-            {comments.length}
-          </Badge>
-        </div>
-
-        <div className="mt-4 grid gap-3" data-testid="form-comment">
-          <Textarea
-            placeholder="Add a comment…"
-            value={commentText}
-            onChange={(e) => setCommentText(e.target.value)}
-            className="min-h-[96px] rounded-2xl bg-background/30"
-            data-testid="input-comment"
-          />
-          <div className="flex items-center justify-between gap-3">
-            <div className="text-xs text-muted-foreground" data-testid="text-comment-hint">
-              Be kind. No spoilers without a tag.
-            </div>
-            <Button
-              className="rounded-xl"
-              onClick={() => {
-                const text = commentText.trim();
-                if (!text) return;
-                setComments((c) => [
-                  {
-                    id: `c-${Date.now()}`,
-                    name: "You",
-                    handle: "@you",
-                    minutesAgo: 0,
-                    text,
-                    likes: 0,
-                  },
-                  ...c,
-                ]);
-                setCommentText("");
-              }}
-              data-testid="button-comment-submit"
-            >
-              Post
-            </Button>
-          </div>
-        </div>
-
-        <Separator className="my-5" />
-
-        <div className="space-y-3" data-testid="list-comments">
-          {comments.map((c) => (
-            <div key={c.id} className="rounded-2xl border border-border/60 bg-card/30 p-4" data-testid={`card-comment-${c.id}`}>
-              <div className="flex items-start justify-between gap-3">
-                <div>
-                  <div className="flex items-center gap-2">
-                    <div className="text-sm font-medium" data-testid={`text-comment-name-${c.id}`}>
-                      {c.name}
-                    </div>
-                    <div className="text-xs text-muted-foreground" data-testid={`text-comment-handle-${c.id}`}>
-                      {c.handle}
-                    </div>
-                    <div className="text-xs text-muted-foreground" data-testid={`text-comment-time-${c.id}`}>
-                      • {c.minutesAgo === 0 ? "just now" : `${c.minutesAgo}m ago`}
-                    </div>
-                  </div>
-                  <p className="mt-2 text-sm text-muted-foreground" data-testid={`text-comment-body-${c.id}`}>
-                    {c.text}
-                  </p>
-                </div>
-
-                <button
-                  className="rounded-xl border border-border/60 bg-background/30 px-3 py-1.5 text-xs text-muted-foreground transition-colors hover:text-foreground focus-neon"
-                  onClick={() =>
-                    setComments((all) =>
-                      all.map((x) => (x.id === c.id ? { ...x, likes: x.likes + 1 } : x)),
-                    )
-                  }
-                  data-testid={`button-like-${c.id}`}
-                >
-                  +1
-                  <span className="ml-2" data-testid={`text-like-count-${c.id}`}>
-                    {c.likes}
-                  </span>
-                </button>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
+      </div>
     </div>
   );
 }
