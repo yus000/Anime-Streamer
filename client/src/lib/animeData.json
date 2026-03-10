@@ -1,0 +1,74 @@
+[
+  {
+    "id": "neon-shrine",
+    "title": "Neon Shrine",
+    "type": "anime",
+    "tagline": "In the heart of the glitch, a signal calls.",
+    "rating": 9.2,
+    "year": 2026,
+    "episodes": 12,
+    "maturity": "16+",
+    "accent": "cyan",
+    "genres": ["Cyberpunk", "Mystery", "Action"]
+  },
+  {
+    "id": "solar-knight",
+    "title": "Solar Knight",
+    "type": "anime",
+    "tagline": "The last dawn before the eternal eclipse.",
+    "rating": 8.7,
+    "year": 2025,
+    "episodes": 24,
+    "maturity": "13+",
+    "accent": "amber",
+    "genres": ["Fantasy", "Action", "Drama"]
+  },
+  {
+    "id": "silence-protocol",
+    "title": "Silence Protocol",
+    "type": "anime",
+    "tagline": "Sound is the enemy. Listen carefully.",
+    "rating": 8.9,
+    "year": 2026,
+    "episodes": 1,
+    "maturity": "18+",
+    "accent": "violet",
+    "genres": ["Horror", "Thriller", "Sci-Fi"]
+  },
+  {
+    "id": "ink-drifter",
+    "title": "Ink Drifter",
+    "type": "manga",
+    "tagline": "Sketches of a world that forgotten how to dream.",
+    "rating": 9.5,
+    "year": 2024,
+    "episodes": 85,
+    "maturity": "13+",
+    "accent": "cyan",
+    "genres": ["Adventure", "Supernatural", "Seinen"]
+  },
+  {
+    "id": "amber-shards",
+    "title": "Amber Shards",
+    "type": "manga",
+    "tagline": "Memories trapped in resin, waiting to be read.",
+    "rating": 9.1,
+    "year": 2025,
+    "episodes": 42,
+    "maturity": "16+",
+    "accent": "amber",
+    "genres": ["Mystery", "Psychological", "Drama"]
+  },
+  {
+    "id": "void-echo",
+    "title": "Void Echo",
+    "type": "manga",
+    "tagline": "When you stare into the void, the void draws back.",
+    "rating": 8.8,
+    "year": 2026,
+    "episodes": 12,
+    "maturity": "18+",
+    "accent": "violet",
+    "genres": ["Horror", "Dark Fantasy", "Action"]
+  }
+]
