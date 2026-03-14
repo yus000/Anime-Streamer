@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+    <title>Log in - AniFlix</title>
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,200..1000;1,9..40,200..1000&family=Oxanium:wght@200..800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+  </head>
+  <body>
+    <div id="app" class="theme-anime">
+      <header class="header">
+        <div class="header-content">
+          <a href="/index.html" class="brand">
+            <span class="brand-icon">✨</span>
+            <div class="brand-text">
+              <div class="brand-title">AniFlix</div>
+              <div class="brand-subtitle" id="brand-subtitle">Anime Streaming</div>
+            </div>
+          </a>
+
+          <nav class="nav-links">
+            <a href="/index.html">Home</a>
+            <a href="/browse.html">Browse</a>
+            <a href="/forum.html">Forum</a>
+            <a href="/account.html">Account</a>
+          </nav>
+
+          <div class="header-actions">
+            <div class="mode-toggle">
+              <span class="mode-label active" id="label-anime">Anime</span>
+              <label class="switch">
+                <input type="checkbox" id="mode-switch">
+                <span class="slider"></span>
+              </label>
+              <span class="mode-label" id="label-manga">Manga</span>
+            </div>
+            <a href="/login.html" class="btn btn-secondary">Log in</a>
+            <a href="/signup.html" class="btn btn-primary">Sign up</a>
+          </div>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <div class="card auth-container">
+          <div style="text-align: center;">
+            <div class="brand-icon" style="margin: 0 auto 1rem; width: 3rem; height: 3rem; font-size: 1.5rem;">✨</div>
+            <h1 class="hero-title" style="margin: 0; font-size: 1.5rem;">Welcome back</h1>
+            <p style="color: var(--muted); margin-top: 0.5rem; font-size: 0.875rem;">Log in to continue to AniFlix</p>
+          </div>
+
+          <form class="auth-form" onsubmit="event.preventDefault(); window.location.href='/index.html';">
+            <div>
+              <label>Email</label>
+              <input type="email" class="auth-input" placeholder="m@example.com" required>
+            </div>
+            <div>
+              <label>Password</label>
+              <input type="password" class="auth-input" required>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 0.5rem; padding: 0.75rem;">Log in</button>
+          </form>
+
+          <div style="text-align: center; margin-top: 1.5rem; font-size: 0.875rem; color: var(--muted);">
+            Don't have an account? <a href="/signup.html" style="color: var(--primary); font-weight: 500;">Sign up</a>
+          </div>
+        </div>
+      </main>
+
+      <footer class="footer">
+        <div class="footer-content">
+          <div class="footer-text">AniFlix is a static HTML/CSS/JS prototype.</div>
+          <div class="footer-tagline" id="footer-tagline">Built for anime lovers.</div>
+        </div>
+      </footer>
+    </div>
+    <script type="module" src="/script.js"></script>
+  </body>
+</html>
