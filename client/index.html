@@ -3,24 +3,102 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-
-    <meta property="og:title" content="AniFlix" />
-    <meta property="og:description" content="Anime-only streaming mockup with a polished home experience, browsing, and a simple account flow." />
-    <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://replit.com/public/images/opengraph.png" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@replit" />
-    <meta name="twitter:title" content="AniFlix" />
-    <meta name="twitter:description" content="Anime-only streaming mockup with a polished home experience, browsing, and a simple account flow." />
-    <meta name="twitter:image" content="https://replit.com/public/images/opengraph.png" />
-
+    <title>AniFlix</title>
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,200..1000;1,9..40,200..1000&family=Oxanium:wght@200..800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <div id="app" class="theme-anime">
+      <header class="header">
+        <div class="header-content">
+          <a href="#" class="brand">
+            <span class="brand-icon">✨</span>
+            <div class="brand-text">
+              <div class="brand-title">AniFlix</div>
+              <div class="brand-subtitle" id="brand-subtitle">Anime Streaming</div>
+            </div>
+          </a>
+
+          <nav class="nav-links">
+            <a href="#" class="active">Home</a>
+            <a href="#">Browse</a>
+            <a href="#">Forum</a>
+            <a href="#">Account</a>
+          </nav>
+
+          <div class="header-actions">
+            <div class="mode-toggle">
+              <span class="mode-label active" id="label-anime">Anime</span>
+              <label class="switch">
+                <input type="checkbox" id="mode-switch">
+                <span class="slider"></span>
+              </label>
+              <span class="mode-label" id="label-manga">Manga</span>
+            </div>
+            <button class="btn btn-secondary">Log in</button>
+            <button class="btn btn-primary">Sign up</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <!-- Hero Section -->
+        <section class="hero" id="hero-section">
+          <div class="hero-bg" id="hero-bg"></div>
+          <div class="hero-content">
+            <div class="hero-info">
+              <div class="badges">
+                <span class="badge badge-accent">✨ Exclusive Drop</span>
+                <span class="badge badge-secondary" id="hero-badge-1">Ultra HD</span>
+                <span class="badge badge-secondary" id="hero-badge-2">Sub & Dub</span>
+              </div>
+              <h1 class="hero-title" id="hero-title">Neon Shrine</h1>
+              <p class="hero-tagline" id="hero-tagline">Cyber rituals. Old gods. New streets.</p>
+              
+              <div class="hero-actions">
+                <button class="btn btn-primary btn-large">
+                  <span id="hero-btn-icon">▶</span> 
+                  <span id="hero-btn-text">Start watching</span>
+                </button>
+                <a href="#" class="btn btn-ghost">Browse library</a>
+                <div class="hero-meta" id="hero-meta">
+                  ★ 9.1 • 2024 • 24 eps
+                </div>
+              </div>
+            </div>
+            
+            <div class="hero-poster">
+              <div class="poster-card">
+                <div class="poster-overlay"></div>
+                <div class="continue-watching">
+                  <div class="continue-info">
+                    <div class="continue-title" id="continue-title">Continue watching</div>
+                    <div class="continue-subtitle" id="continue-subtitle">Neon Shrine • Episode 7</div>
+                  </div>
+                  <button class="btn btn-primary btn-small" id="continue-btn">▶ Play</button>
+                  <div class="progress-bar">
+                    <div class="progress-fill"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Dynamic Rows -->
+        <div id="catalog-rows"></div>
+      </main>
+
+      <footer class="footer">
+        <div class="footer-content">
+          <div class="footer-text">AniFlix is a static HTML/CSS/JS prototype.</div>
+          <div class="footer-tagline" id="footer-tagline">Built for anime lovers.</div>
+        </div>
+      </footer>
+    </div>
+    <script type="module" src="/script.js"></script>
   </body>
 </html>
