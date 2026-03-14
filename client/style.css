@@ -460,16 +460,35 @@ input:checked + .slider:before {
   transform: scale(1.03) rotateY(-2deg) rotateX(2deg);
 }
 
+.poster-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.6;
+  z-index: 0;
+  transition: transform 0.8s ease, opacity 0.8s ease;
+}
+
+.poster-card:hover .poster-img {
+  transform: scale(1.05);
+  opacity: 0.9;
+}
+
 .poster-overlay {
   position: absolute;
   inset: 0;
   background: 
     radial-gradient(circle at 20% 30%, rgba(255,255,255,0.08), transparent 50%), 
     radial-gradient(circle at 80% 80%, rgba(0,0,0,0.8), transparent 70%);
+  z-index: 1;
+  pointer-events: none;
 }
 
 .continue-watching {
   position: absolute;
+  z-index: 2;
   bottom: 1.25rem;
   left: 1.25rem;
   right: 1.25rem;
@@ -597,6 +616,7 @@ input:checked + .slider:before {
   position: absolute;
   inset: 0;
   background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 60%);
+  z-index: 1;
 }
 
 .card-image-bg {
@@ -604,11 +624,28 @@ input:checked + .slider:before {
   inset: 0;
   opacity: 0.8;
   transition: transform 0.6s ease, opacity 0.6s ease;
+  z-index: 0;
+}
+
+.card-image-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.6;
+  z-index: 0;
+  transition: transform 0.6s ease, opacity 0.6s ease;
 }
 
 .card:hover .card-image-bg {
   transform: scale(1.08);
   opacity: 1;
+}
+
+.card:hover .card-image-img {
+  transform: scale(1.08);
+  opacity: 0.9;
 }
 
 .card-badges {

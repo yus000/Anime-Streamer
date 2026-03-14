@@ -10,6 +10,7 @@ const mockData = [
     maturity: "TV-MA",
     accent: "violet",
     genres: ["Sci-Fi", "Mystery", "Thriller"],
+    image: "/images/neon-shrine.jpg",
   },
   {
     id: "crimson-arc",
@@ -22,6 +23,7 @@ const mockData = [
     maturity: "TV-14",
     accent: "cyan",
     genres: ["Action", "Fantasy", "Adventure"],
+    image: "/images/crimson-arc.jpg",
   },
   {
     id: "midnight-bento",
@@ -34,6 +36,7 @@ const mockData = [
     maturity: "PG-13",
     accent: "amber",
     genres: ["Drama", "Slice of Life"],
+    image: "/images/midnight-bento.jpg",
   },
   {
     id: "iron-sakura",
@@ -46,6 +49,7 @@ const mockData = [
     maturity: "TV-14",
     accent: "violet",
     genres: ["Mecha", "Action", "Romance"],
+    image: "/images/iron-sakura.jpg",
   },
   {
     id: "ink-drifter",
@@ -58,6 +62,7 @@ const mockData = [
     maturity: "TV-MA",
     accent: "violet",
     genres: ["Horror", "Psychological"],
+    image: "/images/ink-drifter.jpg",
   },
   {
     id: "solar-knight",
@@ -70,6 +75,7 @@ const mockData = [
     maturity: "TV-14",
     accent: "amber",
     genres: ["Action", "Fantasy"],
+    image: "/images/solar-knight.jpg",
   },
   {
     id: "silence-protocol",
@@ -82,6 +88,7 @@ const mockData = [
     maturity: "PG-13",
     accent: "cyan",
     genres: ["Sci-Fi", "Drama"],
+    image: "/images/silence-protocol.jpg",
   }
 ];
 
@@ -128,6 +135,7 @@ function createCardHtml(item) {
   return `
     <div class="card-image">
       <div class="card-image-bg" style="background: ${accentToGrad(item.accent)}"></div>
+      <img src="${item.image}" alt="${item.title}" class="card-image-img" onerror="this.style.display='none'">
       <div class="card-badges">
         <span class="badge badge-secondary">${item.maturity}</span>
         <span class="badge badge-secondary">${item.episodes} ${epsLabel}</span>
@@ -224,6 +232,13 @@ function renderHome() {
     document.getElementById("continue-title").textContent = isAnime ? "Continue watching" : "Continue reading";
     document.getElementById("continue-subtitle").textContent = `${heroItem.title} • ${isAnime ? 'Episode 7' : 'Chapter 4'}`;
     document.getElementById("continue-btn").innerHTML = (isAnime ? `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:4px;"><polygon points="5 3 19 12 5 21 5 3"/></svg> Play` : `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:4px;"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg> Read`);
+    
+    // Update Hero Poster Image
+    const heroPosterImg = document.getElementById("hero-poster-img");
+    if (heroPosterImg) {
+      heroPosterImg.src = heroItem.image;
+      heroPosterImg.alt = heroItem.title;
+    }
     
     // Update Hero Button Link
     const heroBtn = document.querySelector("#hero-section .btn-primary.btn-large");
@@ -392,6 +407,7 @@ function renderAccount() {
     card.innerHTML = `
       <div class="card-image">
         <div class="card-image-bg" style="background: ${accentToGrad(item.accent)}"></div>
+        <img src="${item.image}" alt="${item.title}" class="card-image-img" onerror="this.style.display='none'">
         <div class="card-badges">
           <span class="badge badge-secondary">${item.maturity}</span>
           <span class="badge badge-secondary">${item.episodes} ${epsLabel}</span>
