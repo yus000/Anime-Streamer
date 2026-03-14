@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+    <title>Watch - AniFlix</title>
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,200..1000;1,9..40,200..1000&family=Oxanium:wght@200..800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+  </head>
+  <body>
+    <div id="app" class="theme-anime">
+      <header class="header">
+        <div class="header-content">
+          <a href="/index.html" class="brand">
+            <span class="brand-icon">✨</span>
+            <div class="brand-text">
+              <div class="brand-title">AniFlix</div>
+              <div class="brand-subtitle" id="brand-subtitle">Anime Streaming</div>
+            </div>
+          </a>
+
+          <nav class="nav-links">
+            <a href="/index.html">Home</a>
+            <a href="/browse.html">Browse</a>
+            <a href="/forum.html">Forum</a>
+            <a href="/account.html">Account</a>
+          </nav>
+
+          <div class="header-actions">
+            <div class="mode-toggle">
+              <span class="mode-label active" id="label-anime">Anime</span>
+              <label class="switch">
+                <input type="checkbox" id="mode-switch">
+                <span class="slider"></span>
+              </label>
+              <span class="mode-label" id="label-manga">Manga</span>
+            </div>
+            <button class="btn btn-secondary">Log in</button>
+            <button class="btn btn-primary">Sign up</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <div class="watch-header">
+          <div class="breadcrumb">
+            <a href="/browse.html" class="btn btn-secondary btn-small">← Back</a>
+            <span style="color: var(--muted); font-size: 0.875rem;">/</span>
+            <span style="font-size: 0.875rem;" id="watch-title-crumb">Neon Shrine</span>
+          </div>
+          <div class="badges">
+            <span class="badge badge-secondary" id="watch-maturity">TV-MA</span>
+            <span class="badge badge-secondary" id="watch-year">2024</span>
+            <span class="badge badge-secondary" id="watch-eps">24 eps</span>
+          </div>
+        </div>
+
+        <div class="watch-layout">
+          <div class="watch-main">
+            <!-- Player Area -->
+            <div class="player-container card" id="player-container">
+              <!-- Placeholder for video/reader injected via JS -->
+            </div>
+
+            <!-- Info -->
+            <div class="card" style="padding: 1.5rem; margin-top: 1.5rem;">
+              <h1 class="hero-title" style="margin-top: 0; font-size: 1.5rem;" id="watch-title">Neon Shrine</h1>
+              <p class="hero-tagline" id="watch-tagline" style="margin-top: 0.5rem;">Cyber rituals. Old gods. New streets.</p>
+              <div class="card-genres" id="watch-genres" style="margin-top: 1rem;">
+                <span class="genre-chip">Sci-Fi</span>
+                <span class="genre-chip">Mystery</span>
+              </div>
+            </div>
+
+            <!-- Comments -->
+            <div class="card" style="padding: 1.5rem; margin-top: 1.5rem;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                <h2 class="hero-title" style="margin-top: 0; font-size: 1.25rem;">Comments <span class="badge badge-secondary" style="margin-left: 0.5rem;">2</span></h2>
+              </div>
+              <textarea class="comment-input" placeholder="Add a comment..."></textarea>
+              <div style="display: flex; justify-content: flex-end; margin-top: 0.5rem;">
+                <button class="btn btn-primary">Post</button>
+              </div>
+              
+              <div class="comments-list" style="margin-top: 2rem;">
+                <div class="comment">
+                  <div style="font-weight: 600; font-size: 0.875rem;">Mina <span style="color: var(--muted); font-weight: 400;">@mina • 18m ago</span></div>
+                  <p style="font-size: 0.875rem; color: var(--muted); margin-top: 0.25rem;">That transition into the shrine scene was insane. The sound design is doing SO much work.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="watch-sidebar">
+            <!-- Live Chat (Anime Only) -->
+            <div class="card chat-card" id="chat-card">
+              <div class="chat-header">
+                <span style="display: inline-block; width: 8px; height: 8px; background: #22c55e; border-radius: 50%; margin-right: 0.5rem;"></span>
+                <span style="font-weight: 600;">Live Chat</span>
+              </div>
+              <div class="chat-messages">
+                <div style="font-size: 0.875rem; margin-bottom: 0.5rem;"><span style="color: var(--primary); font-weight: 600;">NeonFan:</span> <span style="color: var(--muted);">OMG THE OPENING!!!</span></div>
+                <div style="font-size: 0.875rem; margin-bottom: 0.5rem;"><span style="color: var(--accent); font-weight: 600;">GamerGirl:</span> <span style="color: var(--muted);">First time watcher here</span></div>
+              </div>
+              <div class="chat-input-wrapper">
+                <input type="text" placeholder="Say something..." class="search-input" style="height: 2rem; font-size: 0.875rem;">
+              </div>
+            </div>
+
+            <!-- Episode List -->
+            <div class="card" style="padding: 1rem; margin-top: 1.5rem;">
+              <h3 style="font-weight: 600; margin-bottom: 1rem;" id="episode-list-title">Episodes</h3>
+              <div class="episode-list" id="episode-list">
+                <!-- Episodes injected via JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <footer class="footer">
+        <div class="footer-content">
+          <div class="footer-text">AniFlix is a static HTML/CSS/JS prototype.</div>
+          <div class="footer-tagline" id="footer-tagline">Built for anime lovers.</div>
+        </div>
+      </footer>
+    </div>
+    <script type="module" src="/script.js"></script>
+  </body>
+</html>

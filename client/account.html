@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+    <title>Account - AniFlix</title>
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,200..1000;1,9..40,200..1000&family=Oxanium:wght@200..800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+  </head>
+  <body>
+    <div id="app" class="theme-anime">
+      <header class="header">
+        <div class="header-content">
+          <a href="/index.html" class="brand">
+            <span class="brand-icon">✨</span>
+            <div class="brand-text">
+              <div class="brand-title">AniFlix</div>
+              <div class="brand-subtitle" id="brand-subtitle">Anime Streaming</div>
+            </div>
+          </a>
+
+          <nav class="nav-links">
+            <a href="/index.html">Home</a>
+            <a href="/browse.html">Browse</a>
+            <a href="/forum.html">Forum</a>
+            <a href="/account.html" class="active">Account</a>
+          </nav>
+
+          <div class="header-actions">
+            <div class="mode-toggle">
+              <span class="mode-label active" id="label-anime">Anime</span>
+              <label class="switch">
+                <input type="checkbox" id="mode-switch">
+                <span class="slider"></span>
+              </label>
+              <span class="mode-label" id="label-manga">Manga</span>
+            </div>
+            <button class="btn btn-secondary">Log out</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="main-content" style="max-width: 800px;">
+        <div class="card" style="padding: 2rem; display: flex; align-items: center; gap: 1.5rem;">
+          <div style="width: 80px; height: 80px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--accent));"></div>
+          <div>
+            <h1 class="hero-title" style="margin: 0; font-size: 1.5rem;">Guest User</h1>
+            <p style="color: var(--muted); margin-top: 0.25rem;">Free Tier</p>
+          </div>
+        </div>
+
+        <div class="card" style="padding: 2rem;">
+          <h2 class="hero-title" style="margin: 0 0 1.5rem 0; font-size: 1.25rem;">Account Settings</h2>
+          
+          <div style="display: grid; gap: 1.5rem;">
+            <div>
+              <label style="display: block; font-size: 0.875rem; color: var(--muted); margin-bottom: 0.5rem;">Email</label>
+              <input type="text" class="search-input" value="guest@example.com" disabled style="opacity: 0.5;">
+            </div>
+            
+            <div>
+              <label style="display: block; font-size: 0.875rem; color: var(--muted); margin-bottom: 0.5rem;">Subscription</label>
+              <div style="display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.05); padding: 1rem; border-radius: 0.75rem;">
+                <div>
+                  <div style="font-weight: 600;">Free Plan</div>
+                  <div style="font-size: 0.875rem; color: var(--muted);">Ad-supported streaming in 720p</div>
+                </div>
+                <button class="btn btn-primary">Upgrade</button>
+              </div>
+            </div>
+            
+            <div>
+              <h3 style="font-size: 1rem; font-weight: 600; margin: 1.5rem 0 1rem;">Preferences</h3>
+              <div style="display: flex; align-items: center; justify-content: space-between; padding: 1rem 0; border-top: 1px solid var(--border);">
+                <div>
+                  <div style="font-weight: 500;">Autoplay Next Episode</div>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" checked>
+                  <span class="slider"></span>
+                </label>
+              </div>
+              <div style="display: flex; align-items: center; justify-content: space-between; padding: 1rem 0; border-top: 1px solid var(--border);">
+                <div>
+                  <div style="font-weight: 500;">Email Notifications</div>
+                </div>
+                <label class="switch">
+                  <input type="checkbox">
+                  <span class="slider"></span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <footer class="footer">
+        <div class="footer-content">
+          <div class="footer-text">AniFlix is a static HTML/CSS/JS prototype.</div>
+          <div class="footer-tagline" id="footer-tagline">Built for anime lovers.</div>
+        </div>
+      </footer>
+    </div>
+    <script type="module" src="/script.js"></script>
+  </body>
+</html>

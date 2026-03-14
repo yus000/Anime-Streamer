@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+    <title>Forum - AniFlix</title>
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,200..1000;1,9..40,200..1000&family=Oxanium:wght@200..800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+  </head>
+  <body>
+    <div id="app" class="theme-anime">
+      <header class="header">
+        <div class="header-content">
+          <a href="/index.html" class="brand">
+            <span class="brand-icon">✨</span>
+            <div class="brand-text">
+              <div class="brand-title">AniFlix</div>
+              <div class="brand-subtitle" id="brand-subtitle">Anime Streaming</div>
+            </div>
+          </a>
+
+          <nav class="nav-links">
+            <a href="/index.html">Home</a>
+            <a href="/browse.html">Browse</a>
+            <a href="/forum.html" class="active">Forum</a>
+            <a href="/account.html">Account</a>
+          </nav>
+
+          <div class="header-actions">
+            <div class="mode-toggle">
+              <span class="mode-label active" id="label-anime">Anime</span>
+              <label class="switch">
+                <input type="checkbox" id="mode-switch">
+                <span class="slider"></span>
+              </label>
+              <span class="mode-label" id="label-manga">Manga</span>
+            </div>
+            <button class="btn btn-secondary">Log in</button>
+            <button class="btn btn-primary">Sign up</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <div class="forum-header card" style="padding: 1.5rem;">
+          <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1rem;">
+            <div>
+              <h1 class="hero-title" style="margin-top: 0; font-size: 2rem;">Community Forum</h1>
+              <p class="hero-tagline">Discuss episodes, theories, and fan art.</p>
+            </div>
+            <button class="btn btn-primary">💬 Create Post</button>
+          </div>
+          <div style="margin-top: 1.5rem; display: flex; gap: 0.5rem;">
+            <button class="btn btn-secondary" style="border-radius: 999px;">🔥 Hot</button>
+            <button class="btn btn-ghost" style="border-radius: 999px;">New</button>
+            <button class="btn btn-ghost" style="border-radius: 999px;">Top</button>
+          </div>
+        </div>
+
+        <div class="forum-layout">
+          <div class="forum-posts" id="forum-posts">
+            <!-- Posts injected via JS -->
+            <div class="card post-card">
+              <div class="post-votes">
+                <button class="vote-btn">▲</button>
+                <span>1420</span>
+              </div>
+              <div class="post-content">
+                <div class="post-meta">
+                  <span class="badge" style="color: var(--primary); background: rgba(0,229,255,0.1)">Episode Discussion</span>
+                  <span>• Posted by u/NeonMod</span>
+                  <span>• 2h ago</span>
+                </div>
+                <h3 class="post-title">Episode 7 Discussion - The Shrine Opens [SPOILERS]</h3>
+                <p class="post-body">What did everyone think about the cliffhanger? I knew the courier was hiding something...</p>
+                <div class="post-actions">
+                  <button class="btn btn-ghost btn-small">💬 385 Comments</button>
+                  <button class="btn btn-ghost btn-small">Share</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="card post-card">
+              <div class="post-votes">
+                <button class="vote-btn">▲</button>
+                <span>850</span>
+              </div>
+              <div class="post-content">
+                <div class="post-meta">
+                  <span class="badge" style="color: var(--accent); background: rgba(168,85,247,0.1)">Theory</span>
+                  <span>• Posted by u/DataMiner99</span>
+                  <span>• 5h ago</span>
+                </div>
+                <h3 class="post-title">[Theory] The glitches aren't bugs, they're messages</h3>
+                <p class="post-body">If you pause at 12:04, the hex code translates to 'WAKE UP'.</p>
+                <div class="post-actions">
+                  <button class="btn btn-ghost btn-small">💬 120 Comments</button>
+                  <button class="btn btn-ghost btn-small">Share</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="forum-sidebar">
+            <div class="card" style="padding: 1.5rem;">
+              <h3 style="font-weight: 600;">About Community</h3>
+              <p style="color: var(--muted); font-size: 0.875rem; margin-top: 0.5rem;">The official mock community for AniFlix. Be kind and respectful.</p>
+              <div style="margin-top: 1rem; display: flex; align-items: center; gap: 0.5rem; font-size: 0.875rem;">
+                <span style="width: 8px; height: 8px; background: #22c55e; border-radius: 50%;"></span>
+                <span>1.2k Online</span>
+              </div>
+            </div>
+            <div class="card" style="padding: 1.5rem; margin-top: 1.5rem;">
+              <h3 style="font-weight: 600;">Rules</h3>
+              <ol style="color: var(--muted); font-size: 0.875rem; margin-top: 0.5rem; padding-left: 1.25rem; line-height: 1.8;">
+                <li>No spoilers in titles</li>
+                <li>Be respectful</li>
+                <li>Source your fan art</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <footer class="footer">
+        <div class="footer-content">
+          <div class="footer-text">AniFlix is a static HTML/CSS/JS prototype.</div>
+          <div class="footer-tagline" id="footer-tagline">Built for anime lovers.</div>
+        </div>
+      </footer>
+    </div>
+    <script type="module" src="/script.js"></script>
+  </body>
+</html>

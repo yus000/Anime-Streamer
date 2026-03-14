@@ -9,7 +9,7 @@ const mockData = [
     episodes: 24,
     maturity: "TV-MA",
     accent: "violet",
-    genres: ["Sci‑Fi", "Mystery", "Thriller"],
+    genres: ["Sci-Fi", "Mystery", "Thriller"],
   },
   {
     id: "crimson-arc",
@@ -91,7 +91,8 @@ const genreRows = [
   { id: "action", title: "Action & Adventure", filter: (a) => a.genres.includes("Action") || a.genres.includes("Adventure") }
 ];
 
-let currentMode = "anime";
+// Initialize mode from localStorage
+let currentMode = localStorage.getItem("aniflix_mode") || "anime";
 
 // DOM Elements
 const app = document.getElementById("app");
@@ -100,19 +101,12 @@ const labelAnime = document.getElementById("label-anime");
 const labelManga = document.getElementById("label-manga");
 const brandSubtitle = document.getElementById("brand-subtitle");
 const catalogRows = document.getElementById("catalog-rows");
-
-// Hero Elements
-const heroTitle = document.getElementById("hero-title");
-const heroTagline = document.getElementById("hero-tagline");
-const heroBadge1 = document.getElementById("hero-badge-1");
-const heroBadge2 = document.getElementById("hero-badge-2");
-const heroBtnIcon = document.getElementById("hero-btn-icon");
-const heroBtnText = document.getElementById("hero-btn-text");
-const heroMeta = document.getElementById("hero-meta");
-const continueTitle = document.getElementById("continue-title");
-const continueSubtitle = document.getElementById("continue-subtitle");
-const continueBtn = document.getElementById("continue-btn");
 const footerTagline = document.getElementById("footer-tagline");
+
+// Sync initial switch state
+if (modeSwitch) {
+  modeSwitch.checked = currentMode === "manga";
+}
 
 function accentToGrad(accent) {
   switch (accent) {
@@ -123,40 +117,74 @@ function accentToGrad(accent) {
   }
 }
 
-function updateHero(heroItem) {
-  if (!heroItem) return;
+// Generate Card HTML
+function createCardHtml(item) {
+  const epsLabel = currentMode === "anime" ? "eps" : "chaps";
+  const actionIcon = currentMode === "anime" ? "▶" : "📖";
+  const actionText = currentMode === "anime" ? "Watch" : "Read";
   
-  heroTitle.textContent = heroItem.title;
-  heroTagline.textContent = heroItem.tagline;
+  const genresHtml = item.genres.slice(0, 3).map(g => `<span class="genre-chip">${g}</span>`).join('');
   
-  const isAnime = currentMode === "anime";
-  
-  // Update Labels
-  brandSubtitle.textContent = isAnime ? "Anime Streaming" : "Manga Reader";
-  heroBadge1.textContent = isAnime ? "Ultra HD" : "High Res";
-  heroBadge2.textContent = isAnime ? "Sub & Dub" : "Official Trans";
-  heroBtnIcon.textContent = isAnime ? "▶" : "📖";
-  heroBtnText.textContent = isAnime ? "Start watching" : "Start reading";
-  
-  const epsLabel = isAnime ? "eps" : "chaps";
-  heroMeta.textContent = `★ ${heroItem.rating.toFixed(1)} • ${heroItem.year} • ${heroItem.episodes} ${epsLabel}`;
-  
-  continueTitle.textContent = isAnime ? "Continue watching" : "Continue reading";
-  continueSubtitle.textContent = `${heroItem.title} • ${isAnime ? 'Episode 7' : 'Chapter 4'}`;
-  continueBtn.textContent = isAnime ? "▶ Play" : "📖 Read";
-  
-  footerTagline.textContent = `Built for ${isAnime ? "anime" : "manga"} lovers.`;
+  return `
+    <div class="card-image">
+      <div class="card-image-bg" style="background: ${accentToGrad(item.accent)}"></div>
+      <div class="card-badges">
+        <span class="badge badge-secondary">${item.maturity}</span>
+        <span class="badge badge-secondary">${item.episodes} ${epsLabel}</span>
+        <span class="badge badge-secondary">★ ${item.rating.toFixed(1)}</span>
+      </div>
+    </div>
+    <div class="card-content">
+      <h3 class="card-title">${item.title}</h3>
+      <p class="card-tagline">${item.tagline}</p>
+      <div class="card-genres">
+        ${genresHtml}
+      </div>
+      <div class="card-actions">
+        <a href="/watch.html?id=${item.id}" class="btn btn-primary" style="flex: 1;">
+          <span>${actionIcon}</span> ${actionText}
+        </a>
+        <button class="btn btn-secondary">+</button>
+      </div>
+    </div>
+  `;
 }
 
-function renderCatalog() {
-  const filteredData = mockData.filter(item => item.type === currentMode);
+// ---- HOME PAGE LOGIC ----
+function renderHome() {
+  if (!catalogRows) return; // Not on home page
   
-  // Update Hero with first item
-  updateHero(filteredData[0] || mockData[0]);
+  const filteredData = mockData.filter(item => item.type === currentMode);
+  const heroItem = filteredData[0] || mockData[0];
+  
+  // Update Hero
+  const heroTitle = document.getElementById("hero-title");
+  if (heroTitle) {
+    heroTitle.textContent = heroItem.title;
+    document.getElementById("hero-tagline").textContent = heroItem.tagline;
+    
+    const isAnime = currentMode === "anime";
+    document.getElementById("hero-badge-1").textContent = isAnime ? "Ultra HD" : "High Res";
+    document.getElementById("hero-badge-2").textContent = isAnime ? "Sub & Dub" : "Official Trans";
+    document.getElementById("hero-btn-icon").textContent = isAnime ? "▶" : "📖";
+    document.getElementById("hero-btn-text").textContent = isAnime ? "Start watching" : "Start reading";
+    
+    const epsLabel = isAnime ? "eps" : "chaps";
+    document.getElementById("hero-meta").textContent = `★ ${heroItem.rating.toFixed(1)} • ${heroItem.year} • ${heroItem.episodes} ${epsLabel}`;
+    
+    document.getElementById("continue-title").textContent = isAnime ? "Continue watching" : "Continue reading";
+    document.getElementById("continue-subtitle").textContent = `${heroItem.title} • ${isAnime ? 'Episode 7' : 'Chapter 4'}`;
+    document.getElementById("continue-btn").textContent = isAnime ? "▶ Play" : "📖 Read";
+    
+    // Update Hero Button Link
+    const heroBtn = document.querySelector("#hero-section .btn-primary.btn-large");
+    if (heroBtn) {
+      heroBtn.onclick = () => window.location.href = `/watch.html?id=${heroItem.id}`;
+    }
+  }
   
   // Render Rows
   catalogRows.innerHTML = '';
-  
   genreRows.forEach(row => {
     const rowItems = filteredData.filter(row.filter);
     if (rowItems.length === 0) return;
@@ -169,7 +197,7 @@ function renderCatalog() {
     header.className = "row-header";
     header.innerHTML = `
       <h2 class="row-title">${row.title}</h2>
-      <a href="#" class="row-link">See all</a>
+      <a href="/browse.html" class="row-link">See all</a>
     `;
     section.appendChild(header);
     
@@ -179,36 +207,7 @@ function renderCatalog() {
     rowItems.forEach(item => {
       const card = document.createElement("div");
       card.className = "card";
-      
-      const epsLabel = currentMode === "anime" ? "eps" : "chaps";
-      const actionIcon = currentMode === "anime" ? "▶" : "📖";
-      const actionText = currentMode === "anime" ? "Watch" : "Read";
-      
-      const genresHtml = item.genres.slice(0, 3).map(g => `<span class="genre-chip">${g}</span>`).join('');
-      
-      card.innerHTML = `
-        <div class="card-image">
-          <div class="card-image-bg" style="background: ${accentToGrad(item.accent)}"></div>
-          <div class="card-badges">
-            <span class="badge badge-secondary">${item.maturity}</span>
-            <span class="badge badge-secondary">${item.episodes} ${epsLabel}</span>
-            <span class="badge badge-secondary">★ ${item.rating.toFixed(1)}</span>
-          </div>
-        </div>
-        <div class="card-content">
-          <h3 class="card-title">${item.title}</h3>
-          <p class="card-tagline">${item.tagline}</p>
-          <div class="card-genres">
-            ${genresHtml}
-          </div>
-          <div class="card-actions">
-            <button class="btn btn-primary">
-              <span>${actionIcon}</span> ${actionText}
-            </button>
-            <button class="btn btn-secondary">+</button>
-          </div>
-        </div>
-      `;
+      card.innerHTML = createCardHtml(item);
       grid.appendChild(card);
     });
     
@@ -217,27 +216,155 @@ function renderCatalog() {
   });
 }
 
-function handleModeSwitch() {
-  const isManga = modeSwitch.checked;
-  currentMode = isManga ? "manga" : "anime";
+// ---- BROWSE PAGE LOGIC ----
+function renderBrowse() {
+  const browseGrid = document.getElementById("browse-grid");
+  if (!browseGrid) return; // Not on browse page
+  
+  const filteredData = mockData.filter(item => item.type === currentMode);
+  
+  document.getElementById("results-count").textContent = `${filteredData.length} title${filteredData.length === 1 ? '' : 's'}`;
+  
+  browseGrid.innerHTML = '';
+  filteredData.forEach(item => {
+    const card = document.createElement("div");
+    card.className = "card";
+    card.innerHTML = createCardHtml(item);
+    browseGrid.appendChild(card);
+  });
+}
+
+// ---- WATCH PAGE LOGIC ----
+function renderWatch() {
+  const playerContainer = document.getElementById("player-container");
+  if (!playerContainer) return; // Not on watch page
+  
+  const urlParams = new URLSearchParams(window.location.search);
+  const id = urlParams.get('id') || (currentMode === "anime" ? "neon-shrine" : "ink-drifter");
+  
+  const item = mockData.find(d => d.id === id) || mockData[0];
+  const isAnime = item.type === "anime";
+  
+  // Update mode to match item if accessed directly
+  if (item.type !== currentMode && modeSwitch) {
+    currentMode = item.type;
+    modeSwitch.checked = currentMode === "manga";
+    applyTheme();
+  }
+  
+  document.getElementById("watch-title-crumb").textContent = item.title;
+  document.getElementById("watch-title").textContent = item.title;
+  document.getElementById("watch-tagline").textContent = item.tagline;
+  document.getElementById("watch-maturity").textContent = item.maturity;
+  document.getElementById("watch-year").textContent = item.year;
+  document.getElementById("watch-eps").textContent = `${item.episodes} ${isAnime ? 'eps' : 'chaps'}`;
+  
+  const genresContainer = document.getElementById("watch-genres");
+  if (genresContainer) {
+    genresContainer.innerHTML = item.genres.map(g => `<span class="genre-chip">${g}</span>`).join('');
+  }
+  
+  // Render Player/Reader
+  if (isAnime) {
+    playerContainer.innerHTML = `
+      <div class="player-mock">
+        <div class="player-mock-icon">▶</div>
+        <div>Video Player Mockup</div>
+      </div>
+      <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(0,0,0,0.8), transparent); padding: 1rem;">
+        <h3 style="color: white; font-weight: 600;">Episode 1</h3>
+      </div>
+    `;
+    
+    // Show live chat
+    const chatCard = document.getElementById("chat-card");
+    if(chatCard) chatCard.style.display = "flex";
+  } else {
+    playerContainer.style.background = "transparent";
+    playerContainer.style.display = "block";
+    playerContainer.innerHTML = `
+      <div class="reader-container">
+        <div class="reader-page"></div>
+        <div class="reader-page"></div>
+        <div style="text-align: center; color: var(--muted); padding: 1rem;">End of Chapter Preview</div>
+      </div>
+    `;
+    
+    // Hide live chat
+    const chatCard = document.getElementById("chat-card");
+    if(chatCard) chatCard.style.display = "none";
+  }
+  
+  // Render Episodes
+  const epList = document.getElementById("episode-list");
+  const epTitle = document.getElementById("episode-list-title");
+  if (epList && epTitle) {
+    epTitle.textContent = isAnime ? "Episodes" : "Chapters";
+    epList.innerHTML = '';
+    
+    const count = Math.min(10, item.episodes);
+    for(let i=1; i<=count; i++) {
+      const btn = document.createElement("button");
+      btn.className = `episode-btn ${i === 1 ? 'active' : ''}`;
+      btn.innerHTML = `
+        <span style="font-weight: 500; font-size: 0.875rem;">${isAnime ? 'Episode' : 'Chapter'} ${i}</span>
+        <span style="font-size: 0.75rem; color: var(--muted);">${isAnime ? '24m' : '20 pages'}</span>
+      `;
+      epList.appendChild(btn);
+    }
+  }
+}
+
+// ---- GENERAL APP LOGIC ----
+
+function applyTheme() {
+  const isManga = currentMode === "manga";
   
   if (isManga) {
     app.classList.remove("theme-anime");
     app.classList.add("theme-manga");
-    labelManga.classList.add("active");
-    labelAnime.classList.remove("active");
+    if(labelManga) labelManga.classList.add("active");
+    if(labelAnime) labelAnime.classList.remove("active");
   } else {
     app.classList.add("theme-anime");
     app.classList.remove("theme-manga");
-    labelAnime.classList.add("active");
-    labelManga.classList.remove("active");
+    if(labelAnime) labelAnime.classList.add("active");
+    if(labelManga) labelManga.classList.remove("active");
   }
   
-  renderCatalog();
+  if(brandSubtitle) {
+    brandSubtitle.textContent = isManga ? "Manga Reader" : "Anime Streaming";
+  }
+  if(footerTagline) {
+    footerTagline.textContent = `Built for ${isManga ? "manga" : "anime"} lovers.`;
+  }
+}
+
+function handleModeSwitch() {
+  if(!modeSwitch) return;
+  const isManga = modeSwitch.checked;
+  currentMode = isManga ? "manga" : "anime";
+  localStorage.setItem("aniflix_mode", currentMode);
+  
+  applyTheme();
+  
+  // Re-render current page
+  renderHome();
+  renderBrowse();
+  // Don't re-render watch page on toggle as it usually forces a redirect or breaks the currently viewed item.
+  // We'll let the user navigate manually or we could redirect them to browse.
+  if (document.getElementById("player-container")) {
+    window.location.href = "/browse.html";
+  }
 }
 
 // Event Listeners
-modeSwitch.addEventListener("change", handleModeSwitch);
+if (modeSwitch) {
+  modeSwitch.addEventListener("change", handleModeSwitch);
+}
 
-// Initial Render
-renderCatalog();
+// Initialize App
+applyTheme();
+renderHome();
+renderBrowse();
+renderWatch();
