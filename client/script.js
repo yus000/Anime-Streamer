@@ -120,7 +120,7 @@ function accentToGrad(accent) {
 // Generate Card HTML
 function createCardHtml(item) {
   const epsLabel = currentMode === "anime" ? "eps" : "chaps";
-  const actionIcon = currentMode === "anime" ? "▶" : "📖";
+  const actionIcon = currentMode === "anime" ? `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>` : `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>`;
   const actionText = currentMode === "anime" ? "Watch" : "Read";
   
   const genresHtml = item.genres.slice(0, 3).map(g => `<span class="genre-chip">${g}</span>`).join('');
@@ -131,7 +131,10 @@ function createCardHtml(item) {
       <div class="card-badges">
         <span class="badge badge-secondary">${item.maturity}</span>
         <span class="badge badge-secondary">${item.episodes} ${epsLabel}</span>
-        <span class="badge badge-secondary">★ ${item.rating.toFixed(1)}</span>
+        <span class="badge badge-secondary">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" stroke="none" style="color: #fbbf24; margin-right: 2px;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          ${item.rating.toFixed(1)}
+        </span>
       </div>
     </div>
     <div class="card-content">
@@ -142,12 +145,50 @@ function createCardHtml(item) {
       </div>
       <div class="card-actions">
         <a href="/watch.html?id=${item.id}" class="btn btn-primary" style="flex: 1;">
-          <span>${actionIcon}</span> ${actionText}
+          ${actionIcon} ${actionText}
         </a>
-        <button class="btn btn-secondary">+</button>
+        <button class="btn btn-secondary watch-later-btn" onclick="toggleWatchLater(this)" title="Add to List">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="add-icon"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="check-icon" style="display: none; color: #22c55e;"><polyline points="20 6 9 17 4 12"/></svg>
+        </button>
       </div>
     </div>
   `;
+}
+
+window.toggleWatchLater = function(btn) {
+  const addIcon = btn.querySelector('.add-icon');
+  const checkIcon = btn.querySelector('.check-icon');
+  
+  if (addIcon.style.display !== 'none') {
+    addIcon.style.display = 'none';
+    checkIcon.style.display = 'block';
+    btn.style.borderColor = 'rgba(34, 197, 94, 0.5)';
+    btn.style.backgroundColor = 'rgba(34, 197, 94, 0.1)';
+    showToast("Added to your list!");
+  } else {
+    addIcon.style.display = 'block';
+    checkIcon.style.display = 'none';
+    btn.style.borderColor = '';
+    btn.style.backgroundColor = '';
+    showToast("Removed from your list.");
+  }
+};
+
+function showToast(message) {
+  let toast = document.getElementById("toast");
+  if (!toast) {
+    toast = document.createElement("div");
+    toast.id = "toast";
+    document.body.appendChild(toast);
+  }
+  
+  toast.textContent = message;
+  toast.className = "toast show";
+  
+  setTimeout(() => {
+    toast.className = toast.className.replace("show", "");
+  }, 3000);
 }
 
 // ---- HOME PAGE LOGIC ----
@@ -164,17 +205,25 @@ function renderHome() {
     document.getElementById("hero-tagline").textContent = heroItem.tagline;
     
     const isAnime = currentMode === "anime";
+    
+    // Add real SVGs for icons in Hero
+    const playSvg = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>`;
+    const bookSvg = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>`;
+    
     document.getElementById("hero-badge-1").textContent = isAnime ? "Ultra HD" : "High Res";
     document.getElementById("hero-badge-2").textContent = isAnime ? "Sub & Dub" : "Official Trans";
-    document.getElementById("hero-btn-icon").textContent = isAnime ? "▶" : "📖";
+    document.getElementById("hero-btn-icon").innerHTML = isAnime ? playSvg : bookSvg;
     document.getElementById("hero-btn-text").textContent = isAnime ? "Start watching" : "Start reading";
     
     const epsLabel = isAnime ? "eps" : "chaps";
-    document.getElementById("hero-meta").textContent = `★ ${heroItem.rating.toFixed(1)} • ${heroItem.year} • ${heroItem.episodes} ${epsLabel}`;
+    document.getElementById("hero-meta").innerHTML = `
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="none" style="color: #fbbf24; margin-right: 4px; display: inline-block; vertical-align: text-bottom;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      ${heroItem.rating.toFixed(1)} • ${heroItem.year} • ${heroItem.episodes} ${epsLabel}
+    `;
     
     document.getElementById("continue-title").textContent = isAnime ? "Continue watching" : "Continue reading";
     document.getElementById("continue-subtitle").textContent = `${heroItem.title} • ${isAnime ? 'Episode 7' : 'Chapter 4'}`;
-    document.getElementById("continue-btn").textContent = isAnime ? "▶ Play" : "📖 Read";
+    document.getElementById("continue-btn").innerHTML = (isAnime ? `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:4px;"><polygon points="5 3 19 12 5 21 5 3"/></svg> Play` : `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:4px;"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg> Read`);
     
     // Update Hero Button Link
     const heroBtn = document.querySelector("#hero-section .btn-primary.btn-large");
