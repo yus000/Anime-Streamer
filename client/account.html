@@ -43,55 +43,73 @@
         </div>
       </header>
 
-      <main class="main-content" style="max-width: 800px;">
-        <div class="card" style="padding: 2rem; display: flex; align-items: center; gap: 1.5rem;">
-          <div style="width: 80px; height: 80px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--accent));"></div>
-          <div>
-            <h1 class="hero-title" style="margin: 0; font-size: 1.5rem;">Guest User</h1>
-            <p style="color: var(--muted); margin-top: 0.25rem;">Free Tier</p>
-          </div>
-        </div>
+      <main class="main-content">
+        <div class="account-layout">
+          <!-- Sidebar: Account Info & Settings -->
+          <div class="account-sidebar">
+            <div class="card" style="padding: 2rem; display: flex; align-items: center; gap: 1.5rem; margin-bottom: 2rem;">
+              <div style="width: 80px; height: 80px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--accent));"></div>
+              <div>
+                <h1 class="hero-title" style="margin: 0; font-size: 1.5rem;">Guest User</h1>
+                <p style="color: var(--muted); margin-top: 0.25rem;">Free Tier</p>
+              </div>
+            </div>
 
-        <div class="card" style="padding: 2rem;">
-          <h2 class="hero-title" style="margin: 0 0 1.5rem 0; font-size: 1.25rem;">Account Settings</h2>
-          
-          <div style="display: grid; gap: 1.5rem;">
-            <div>
-              <label style="display: block; font-size: 0.875rem; color: var(--muted); margin-bottom: 0.5rem;">Email</label>
-              <input type="text" class="search-input" value="guest@example.com" disabled style="opacity: 0.5;">
-            </div>
-            
-            <div>
-              <label style="display: block; font-size: 0.875rem; color: var(--muted); margin-bottom: 0.5rem;">Subscription</label>
-              <div style="display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.05); padding: 1rem; border-radius: 0.75rem;">
+            <div class="card" style="padding: 2rem;">
+              <h2 class="hero-title" style="margin: 0 0 1.5rem 0; font-size: 1.25rem;">Account Settings</h2>
+              
+              <div style="display: grid; gap: 1.5rem;">
                 <div>
-                  <div style="font-weight: 600;">Free Plan</div>
-                  <div style="font-size: 0.875rem; color: var(--muted);">Ad-supported streaming in 720p</div>
+                  <label style="display: block; font-size: 0.875rem; color: var(--muted); margin-bottom: 0.5rem;">Email</label>
+                  <input type="text" class="search-input" value="guest@example.com" disabled style="opacity: 0.5;">
                 </div>
-                <button class="btn btn-primary">Upgrade</button>
+                
+                <div>
+                  <label style="display: block; font-size: 0.875rem; color: var(--muted); margin-bottom: 0.5rem;">Subscription</label>
+                  <div style="display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.05); padding: 1rem; border-radius: 0.75rem;">
+                    <div>
+                      <div style="font-weight: 600;">Free Plan</div>
+                      <div style="font-size: 0.875rem; color: var(--muted);">Ad-supported streaming</div>
+                    </div>
+                    <button class="btn btn-primary btn-small">Upgrade</button>
+                  </div>
+                </div>
+                
+                <div>
+                  <h3 style="font-size: 1rem; font-weight: 600; margin: 1.5rem 0 1rem;">Preferences</h3>
+                  <div style="display: flex; align-items: center; justify-content: space-between; padding: 1rem 0; border-top: 1px solid var(--border);">
+                    <div>
+                      <div style="font-weight: 500;">Autoplay Next Episode</div>
+                    </div>
+                    <label class="switch">
+                      <input type="checkbox" checked>
+                      <span class="slider"></span>
+                    </label>
+                  </div>
+                  <div style="display: flex; align-items: center; justify-content: space-between; padding: 1rem 0; border-top: 1px solid var(--border);">
+                    <div>
+                      <div style="font-weight: 500;">Email Notifications</div>
+                    </div>
+                    <label class="switch">
+                      <input type="checkbox">
+                      <span class="slider"></span>
+                    </label>
+                  </div>
+                </div>
               </div>
             </div>
-            
-            <div>
-              <h3 style="font-size: 1rem; font-weight: 600; margin: 1.5rem 0 1rem;">Preferences</h3>
-              <div style="display: flex; align-items: center; justify-content: space-between; padding: 1rem 0; border-top: 1px solid var(--border);">
-                <div>
-                  <div style="font-weight: 500;">Autoplay Next Episode</div>
-                </div>
-                <label class="switch">
-                  <input type="checkbox" checked>
-                  <span class="slider"></span>
-                </label>
-              </div>
-              <div style="display: flex; align-items: center; justify-content: space-between; padding: 1rem 0; border-top: 1px solid var(--border);">
-                <div>
-                  <div style="font-weight: 500;">Email Notifications</div>
-                </div>
-                <label class="switch">
-                  <input type="checkbox">
-                  <span class="slider"></span>
-                </label>
-              </div>
+          </div>
+
+          <!-- Main Area: Watch Later -->
+          <div class="account-main">
+            <div class="row-header">
+              <h2 class="row-title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: inline-block; vertical-align: text-bottom; margin-right: 8px; color: var(--primary);"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                Watch Later
+              </h2>
+            </div>
+            <div class="carousel" id="watch-later-carousel">
+              <!-- Watch later cards will be injected here -->
             </div>
           </div>
         </div>

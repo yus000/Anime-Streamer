@@ -364,6 +364,64 @@ function renderWatch() {
   }
 }
 
+// ---- ACCOUNT PAGE LOGIC ----
+function renderAccount() {
+  const carousel = document.getElementById("watch-later-carousel");
+  if (!carousel) return; // Not on account page
+
+  // Display top 4 items as "Watch Later" mock data
+  const filteredData = mockData.filter(item => item.type === currentMode);
+  const watchLaterItems = filteredData.slice(0, 4);
+
+  carousel.innerHTML = '';
+  if (watchLaterItems.length === 0) {
+    carousel.innerHTML = `<div style="color: var(--muted); padding: 2rem 0;">Your Watch Later list is empty for ${currentMode === 'anime' ? 'Anime' : 'Manga'}.</div>`;
+    return;
+  }
+
+  watchLaterItems.forEach(item => {
+    const card = document.createElement("div");
+    card.className = "card";
+    
+    // We update the card html specifically for the account page to show the checkmark by default
+    const epsLabel = currentMode === "anime" ? "eps" : "chaps";
+    const actionIcon = currentMode === "anime" ? `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>` : `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>`;
+    const actionText = currentMode === "anime" ? "Watch" : "Read";
+    const genresHtml = item.genres.slice(0, 3).map(g => `<span class="genre-chip">${g}</span>`).join('');
+
+    card.innerHTML = `
+      <div class="card-image">
+        <div class="card-image-bg" style="background: ${accentToGrad(item.accent)}"></div>
+        <div class="card-badges">
+          <span class="badge badge-secondary">${item.maturity}</span>
+          <span class="badge badge-secondary">${item.episodes} ${epsLabel}</span>
+          <span class="badge badge-secondary">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" stroke="none" style="color: #fbbf24; margin-right: 2px;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            ${item.rating.toFixed(1)}
+          </span>
+        </div>
+      </div>
+      <div class="card-content">
+        <h3 class="card-title">${item.title}</h3>
+        <p class="card-tagline">${item.tagline}</p>
+        <div class="card-genres">
+          ${genresHtml}
+        </div>
+        <div class="card-actions">
+          <a href="/watch.html?id=${item.id}" class="btn btn-primary" style="flex: 1;">
+            ${actionIcon} ${actionText}
+          </a>
+          <button class="btn btn-secondary watch-later-btn" onclick="toggleWatchLater(this)" title="Remove from List" style="border-color: rgba(34, 197, 94, 0.5); background-color: rgba(34, 197, 94, 0.1);">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="add-icon" style="display: none;"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="check-icon" style="display: block; color: #22c55e;"><polyline points="20 6 9 17 4 12"/></svg>
+          </button>
+        </div>
+      </div>
+    `;
+    carousel.appendChild(card);
+  });
+}
+
 // ---- GENERAL APP LOGIC ----
 
 function applyTheme() {
@@ -400,6 +458,7 @@ function handleModeSwitch() {
   // Re-render current page
   renderHome();
   renderBrowse();
+  renderAccount();
   // Don't re-render watch page on toggle as it usually forces a redirect or breaks the currently viewed item.
   // We'll let the user navigate manually or we could redirect them to browse.
   if (document.getElementById("player-container")) {
@@ -417,3 +476,4 @@ applyTheme();
 renderHome();
 renderBrowse();
 renderWatch();
+renderAccount();
